@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="BIOLOGY WORLD - mô hình 3D tế bào nhân thực, tế bào nhân sơ, ADN và bảng so sánh khoa học.">
+  <title>BIOLOGY WORLD | Khám phá tế bào &amp; ADN</title>
+  <link rel="stylesheet" href="style-v2.css">
+
+  <!-- Three.js và OrbitControls: bản ổn định lâu dài 0.170.0 trên jsDelivr -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+
+<body>
+
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="Biology World - Trang chủ">
+      <span class="brand-mark">B</span>
+      <span>BIOLOGY<span class="brand-light">WORLD</span></span>
+    </a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Mở menu" aria-expanded="false">☰</button>
+
+    <nav class="main-nav" id="mainNav">
+      <a href="#home">Trang chủ</a>
+      <a href="#cell-model">Tế bào 3D</a>
+      <a href="#dna-model">ADN 3D</a>
+      <a href="#comparison">So sánh tế bào</a>
+    </nav>
+
+    <a class="header-cta" href="#cell-model">
+      Khám phá ngay <span>↗</span>
+    </a>
+  </header>
+
+  <main>
+
+    <!-- TRANG CHỦ -->
+    <section class="hero" id="home">
+
+      <div class="hero-orbit orbit-one"></div>
+      <div class="hero-orbit orbit-two"></div>
+
+      <div class="hero-content">
+
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          BIOLOGY LEARNING LAB
+        </div>
+
+        <h1>
+          Khám phá sự sống<br>
+          <span>từ bên trong.</span>
+        </h1>
+
+        <p>
+          Quan sát mô hình tế bào nhân thực, tế bào nhân sơ và ADN trong không gian 3D.
+          Xoay, phóng to, tách đôi mô hình và tìm hiểu vai trò của từng cấu trúc.
+        </p>
+
+        <div class="hero-actions">
+          <a class="button button-primary" href="#cell-model">
+            Bắt đầu khám phá <span>→</span>
+          </a>
+
+          <a class="button button-ghost" href="#comparison">
+            So sánh hai loại tế bào
+          </a>
+        </div>
+
+        <div class="hero-meta">
+          <span>01 / CELL STRUCTURE 3D</span>
+          <span>02 / DNA DOUBLE HELIX</span>
+          <span>03 / CELL COMPARISON</span>
+        </div>
+
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <div class="hero-cell-glow"></div>
+        <div class="hero-cell-core">✺</div>
+        <div class="hero-chip chip-a">CELL</div>
+        <div class="hero-chip chip-b">DNA</div>
+        <div class="hero-ring ring-a"></div>
+        <div class="hero-ring ring-b"></div>
+      </div>
+
+    </section>
+
+
+    <!-- GIỚI THIỆU NỘI DUNG -->
+    <section class="intro-strip" aria-label="Giới thiệu nội dung">
+
+      <div>
+        <strong>01</strong>
+        <span>Mô hình 3D tách đôi tương tác</span>
+      </div>
+
+      <div>
+        <strong>02</strong>
+        <span>Chú giải cấu trúc chi tiết</span>
+      </div>
+
+      <div>
+        <strong>03</strong>
+        <span>Bảng so sánh khoa học</span>
+      </div>
+
+    </section>
+
+
+    <!-- MÔ HÌNH TẾ BÀO 3D (NHÂN THỰC & NHÂN SƠ) -->
+    <section class="content-section" id="cell-model">
+
+      <div class="section-heading">
+
+        <div>
+          <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            MODULE 01
+          </div>
+
+          <h2>
+            Cấu tạo tế bào <span>nhân thực &amp; nhân sơ</span>
+          </h2>
+
+          <p>
+            Chuyển đổi trực tiếp giữa mô hình 3D tế bào nhân thực và tế bào nhân sơ.
+            Lăn chuột để phóng to/thu nhỏ, đúp chuột vào mô hình để tách đôi và chọn từng bào quan để đọc chú giải.
+          </p>
+        </div>
+
+        <span class="section-index">01 / 03</span>
+
+      </div>
+
+
+      <div class="model-layout">
+
+        <div class="model-card">
+
+          <div class="model-toolbar">
+
+            <div class="cell-switcher" role="tablist" aria-label="Chọn loại tế bào 3D">
+              <button class="switch-btn active" id="tabEukaryote" type="button" role="tab" aria-selected="true">
+                Tế bào nhân thực
+              </button>
+              <button class="switch-btn" id="tabProkaryote" type="button" role="tab" aria-selected="false">
+                Tế bào nhân sơ
+              </button>
+            </div>
+
+            <div class="model-actions">
+
+              <button class="small-button" id="cellSplitBtn" type="button">
+                ✂ Tách đôi
+              </button>
+
+              <button class="small-button" id="cellRotateBtn" type="button">
+                ⟳ Tự xoay: Tắt
+              </button>
+
+              <button class="small-button" id="cellResetBtn" type="button">
+                ↺ Đặt lại
+              </button>
+
+            </div>
+
+          </div>
+
+          <div class="canvas-wrap" id="cellCanvasWrap">
+
+            <div class="canvas-loading" id="cellLoading">
+              Đang dựng mô hình tế bào 3D…
+            </div>
+
+            <div class="canvas-hint">
+              Kéo để xoay · Lăn chuột để phóng to/thu nhỏ · Đúp chuột vào mô hình để tách đôi
+            </div>
+
+          </div>
+
+          <div class="model-legend" id="cellLegend">
+            <span><i class="legend-dot dot-membrane"></i>Màng tế bào</span>
+            <span><i class="legend-dot dot-nucleus"></i>Nhân &amp; ADN</span>
+            <span><i class="legend-dot dot-mito"></i>Ti thể</span>
+            <span><i class="legend-dot dot-er"></i>Lưới nội chất &amp; Golgi</span>
+          </div>
+
+        </div>
+
+
+        <!-- BẢNG THÔNG TIN BÀO QUAN -->
+        <aside class="info-card" id="cellInfoCard" aria-live="polite">
+
+          <div class="info-card-top">
+            <span class="info-kicker" id="cellInfoKicker">EUKARYOTIC CELL</span>
+            <span class="info-number">01</span>
+          </div>
+
+          <div class="info-symbol" id="cellInfoSymbol">◉</div>
+
+          <h3 id="cellInfoTitle">Màng tế bào (Màng sinh chất)</h3>
+
+          <p id="cellInfoText">
+            Lớp màng kép phospholipid bao bọc toàn bộ tế bào nhân thực.
+            Đúp chuột vào mô hình để tách đôi màng và quan sát các bào quan 3D bên trong.
+          </p>
+
+          <div class="info-divider"></div>
+
+          <div class="info-fact-label">VAI TRÒ CHÍNH</div>
+
+          <p class="info-fact" id="cellInfoFact">
+            Bảo vệ tế bào và kiểm soát có chọn lọc sự trao đổi chất với môi trường.
+          </p>
+
+          <div class="click-tip">
+            ✦ Chọn trực tiếp các bào quan trong mô hình 3D để xem thông tin. Đúp chuột để tách đôi hoặc ghép lại.
+          </div>
+
+        </aside>
+
+      </div>
+
+      <p class="model-note">
+        <strong>Lưu ý:</strong>
+        Đây là mô hình minh họa, không thể hiện đúng tỉ lệ kích thước thật
+        của các bào quan. Tế bào thực vật cũng là tế bào nhân thực nhưng có
+        thêm thành tế bào, lục lạp và không bào trung tâm lớn.
+      </p>
+
+    </section>
+
+
+    <!-- MÔ HÌNH ADN -->
+    <section class="content-section dna-section" id="dna-model">
+
+      <div class="section-heading">
+
+        <div>
+
+          <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            MODULE 02
+          </div>
+
+          <h2>Mô hình <span>ADN</span></h2>
+
+          <p>
+            Quan sát cấu trúc xoắn kép 3D với nhóm phosphate, đường deoxyribose,
+            hai mạch polynucleotide và các cặp bazơ nitơ nối bằng liên kết Hydro.
+          </p>
+
+        </div>
+
+        <span class="section-index">02 / 03</span>
+
+      </div>
+
+
+      <div class="model-layout dna-layout">
+
+        <div class="model-card">
+
+          <div class="model-toolbar">
+
+            <div>
+              <span class="live-dot"></span>
+              DNA DOUBLE HELIX · 3D
+            </div>
+
+            <div class="model-actions">
+
+              <button class="small-button" id="dnaSplitBtn" type="button">
+                ✂ Tách 2 mạch
+              </button>
+
+              <button class="small-button" id="dnaRotateBtn" type="button">
+                ⟳ Tự xoay: Tắt
+              </button>
+
+              <button class="small-button" id="dnaResetBtn" type="button">
+                ↺ Đặt lại
+              </button>
+
+            </div>
+
+          </div>
+
+          <div class="canvas-wrap dna-canvas-wrap" id="dnaCanvasWrap">
+
+            <div class="canvas-loading" id="dnaLoading">
+              Đang dựng mô hình ADN 3D…
+            </div>
+
+            <div class="canvas-hint">
+              Kéo để xoay · Lăn chuột để phóng to/thu nhỏ · Đúp chuột vào ADN để tách 2 mạch
+            </div>
+
+          </div>
+
+          <div class="model-legend">
+
+            <span>
+              <i class="legend-dot dot-dna-a"></i>
+              Mạch 1
+            </span>
+
+            <span>
+              <i class="legend-dot dot-dna-b"></i>
+              Mạch 2
+            </span>
+
+            <span>
+              <i class="legend-dot dot-at"></i>
+              A – T
+            </span>
+
+            <span>
+              <i class="legend-dot dot-gc"></i>
+              G – C
+            </span>
+
+          </div>
+
+        </div>
+
+
+        <!-- THÔNG TIN ADN -->
+        <aside class="info-card dna-info-card">
+
+          <div class="info-card-top">
+            <span class="info-kicker">DNA STRUCTURE</span>
+            <span class="info-number">02</span>
+          </div>
+
+          <div class="info-symbol dna-symbol">🧬</div>
+
+          <h3>ADN – phân tử mang thông tin di truyền</h3>
+
+          <p>
+            ADN thường gồm hai mạch polynucleotide xoắn quanh một trục,
+            tạo thành cấu trúc xoắn kép.
+          </p>
+
+          <div class="base-pair-list">
+
+            <div class="base-pair">
+              <span class="base-pill base-a">A</span>
+              <span class="pair-line"></span>
+              <span class="base-pill base-t">T</span>
+              <span class="pair-desc">A liên kết với T (2 liên kết H)</span>
+            </div>
+
+            <div class="base-pair">
+              <span class="base-pill base-g">G</span>
+              <span class="pair-line"></span>
+              <span class="base-pill base-c">C</span>
+              <span class="pair-desc">G liên kết với C (3 liên kết H)</span>
+            </div>
+
+          </div>
+
+          <div class="info-divider"></div>
+
+          <div class="info-fact-label">
+            THÀNH PHẦN MỘT NUCLEOTIDE
+          </div>
+
+          <p class="info-fact">
+            Đường deoxyribose (ngũ giác vàng), nhóm phosphate (hạt cầu trên khung xoắn)
+            và một bazơ nitơ (A, T, G hoặc C).
+          </p>
+
+          <div class="click-tip" id="dnaClickMessage">
+            ✦ Nhấn vào các cặp bazơ nitơ, đường hoặc nhóm phosphate 3D để xem chú giải. Đúp chuột để tách đôi 2 mạch!
+          </div>
+
+        </aside>
+
+      </div>
+
+      <p class="model-note">
+        <strong>Đọc mô hình:</strong>
+        Hai dải xoắn màu khác nhau tượng trưng cho hai mạch ADN;
+        các khối ngũ giác vàng là đường deoxyribose; các thanh ngang tượng trưng cho
+        cặp bazơ bổ sung A–T và G–C nối nhau bằng các hạt liên kết Hydro phát sáng.
+      </p>
+
+    </section>
+
+
+    <!-- SO SÁNH TẾ BÀO NHÂN SƠ VÀ NHÂN THỰC -->
+    <section class="comparison-section" id="comparison">
+
+      <div class="section-heading">
+
+        <div>
+
+          <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            MODULE 03
+          </div>
+
+          <h2>
+            Tế bào nhân sơ <span>và</span> nhân thực
+          </h2>
+
+          <p>
+            So sánh các cấu trúc quan trọng, đặc điểm tổ chức
+            và chức năng của từng thành phần.
+          </p>
+
+        </div>
+
+        <span class="section-index">03 / 03</span>
+
+      </div>
+
+
+      <!-- GIỚI THIỆU HAI LOẠI TẾ BÀO -->
+      <div class="compare-summary">
+
+        <article class="compare-type pro-type">
+
+          <div class="compare-icon">▦</div>
+
+          <div>
+            <span class="compare-label">PROKARYOTIC</span>
+
+            <h3>Tế bào nhân sơ</h3>
+
+            <p>
+              Không có nhân được bao bọc bởi màng;
+              không có bào quan có màng.
+            </p>
+          </div>
+
+        </article>
+
+
+        <div class="versus">VS</div>
+
+
+        <article class="compare-type eu-type">
+
+          <div class="compare-icon">◉</div>
+
+          <div>
+            <span class="compare-label">EUKARYOTIC</span>
+
+            <h3>Tế bào nhân thực</h3>
+
+            <p>
+              Có nhân được bao bọc bởi màng và có nhiều bào quan chuyên hóa.
+            </p>
+          </div>
+
+        </article>
+
+      </div>
+
+
+      <!-- BẢNG SO SÁNH -->
+      <div class="table-heading">
+
+        <div>
+          <span class="eyebrow">STRUCTURE &amp; FUNCTION</span>
+          <h3>Bảng so sánh chi tiết</h3>
+        </div>
+
+        <span class="table-scroll-note">
+          Vuốt ngang trên điện thoại để xem toàn bảng →
+        </span>
+
+      </div>
+
+
+      <div class="table-scroll">
+
+        <table class="comparison-table">
+
+          <thead>
+            <tr>
+              <th>Thành phần / đặc điểm</th>
+              <th>Tế bào nhân sơ</th>
+              <th>Tế bào nhân thực</th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            <tr>
+              <th>Nhân tế bào</th>
+              <td>
+                <span class="status no">Không có</span><br>
+                Vùng nhân (nucleoid) chứa ADN, không có màng nhân bao bọc.
+              </td>
+              <td>
+                <span class="status yes">Có</span><br>
+                Nhân được bao bọc bởi màng nhân; chứa phần lớn ADN của tế bào.
+              </td>
+            </tr>
+
+            <tr>
+              <th>ADN / nhiễm sắc thể</th>
+              <td>
+                Thường có một phân tử ADN vòng chính; có thể có plasmid.
+                ADN tập trung ở vùng nhân.
+              </td>
+              <td>
+                ADN trong nhân thường tạo thành nhiều nhiễm sắc thể dạng thẳng;
+                ti thể và lục lạp còn có ADN riêng.
+              </td>
+            </tr>
+
+            <tr>
+              <th>Màng sinh chất</th>
+              <td>
+                <span class="status yes">Có</span><br>
+                Bao bọc tế bào, kiểm soát chọn lọc chất ra vào và tham gia
+                nhiều hoạt động chuyển hóa.
+              </td>
+              <td>
+                <span class="status yes">Có</span><br>
+                Ngăn cách tế bào với môi trường, điều hòa trao đổi chất
+                và tiếp nhận tín hiệu.
+              </td>
+            </tr>
+
+            <tr>
+              <th>Tế bào chất</th>
+              <td>
+                <span class="status yes">Có</span><br>
+                Môi trường diễn ra nhiều phản ứng trao đổi chất;
+                chứa ribosome và vùng nhân.
+              </td>
+              <td>
+                <span class="status yes">Có</span><br>
+                Chứa dịch bào và các bào quan; là nơi diễn ra nhiều phản ứng sống.
+              </td>
+            </tr>
+
+            <tr>
+              <th>Ribosome</th>
+              <td>
+                <span class="status yes">Có</span><br>
+                Thường là ribosome 70S; tổng hợp protein.
+              </td>
+              <td>
+                <span class="status yes">Có</span><br>
+                Ribosome 80S trong bào tương/ lưới nội chất hạt;
+                tổng hợp protein. Ti thể và lục lạp có ribosome kiểu 70S.
+              </td>
+            </tr>
+
+            <tr>
+              <th>Bào quan có màng</th>
+              <td>
+                <span class="status no">Không có</span><br>
+                Không có các bào quan có màng như ti thể,
+                lưới nội chất hay bộ máy Golgi.
+              </td>
+              <td>
+                <span class="status yes">Có</span><br>
+                Có các bào quan chuyên hóa như ti thể, lưới nội chất,
+                bộ máy Golgi; lục lạp có ở tế bào quang hợp.
+              </td>
+            </tr>
+
+            <tr>
+              <th>Lưới nội chất</th>
+              <td>
+                <span class="status no">Không có</span><br>
+                Không có hệ thống màng lưới nội chất.
+              </td>
+              <td>
+                <span class="status yes">Có</span><br>
+                Lưới nội chất hạt tham gia tổng hợp/xử lý protein;
+                lưới nội chất trơn tham gia tổng hợp lipid và các chức năng khác.
+              </td>
+            </tr>
+
+            <tr>
+              <th>Bộ máy Golgi</th>
+              <td>
+                <span class="status no">Không có</span>
+              </td>
+              <td>
+                <span class="status yes">Có</span><br>
+                Biến đổi, phân loại và đóng gói protein/lipid để vận chuyển.
+              </td>
+            </tr>
+
+            <tr>
+              <th>Ti thể</th>
+              <td>
+                <span class="status no">Không có</span><br>
+                Không có ti thể; các quá trình tạo năng lượng diễn ra
+                ở bào tương và/hoặc màng sinh chất.
+              </td>
+              <td>
+                <span class="status yes">Có ở đa số tế bào</span><br>
+                Tham gia hô hấp tế bào và tạo phần lớn ATP
+                trong nhiều tế bào nhân thực.
+              </td>
+            </tr>
+
+            <tr>
+              <th>Lục lạp</th>
+              <td>
+                <span class="status no">Không có</span><br>
+                Không có lục lạp; một số vi khuẩn quang hợp dùng hệ màng riêng.
+              </td>
+              <td>
+                <span class="status conditional">Một số nhóm</span><br>
+                Có ở tế bào thực vật và tảo; thực hiện quang hợp.
+              </td>
+            </tr>
+
+            <tr>
+              <th>Thành tế bào</th>
+              <td>
+                Phần lớn có thành tế bào; ở vi khuẩn thường chứa peptidoglycan
+                (một số nhóm ngoại lệ).
+              </td>
+              <td>
+                Có ở thực vật (cellulose), nấm (chitin) và một số nhóm;
+                tế bào động vật không có thành tế bào.
+              </td>
+            </tr>
+
+            <tr>
+              <th>Kích thước thường gặp</th>
+              <td>
+                Thường nhỏ hơn; khoảng 0,1–5 µm ở nhiều nhóm.
+              </td>
+              <td>
+                Thường lớn hơn; khoảng 10–100 µm ở nhiều tế bào điển hình.
+              </td>
+            </tr>
+
+            <tr>
+              <th>Cách phân chia</th>
+              <td>
+                Chủ yếu bằng phân đôi ở vi khuẩn.
+              </td>
+              <td>
+                Nguyên phân; giảm phân trong quá trình hình thành tế bào
+                sinh dục ở sinh vật có sinh sản hữu tính.
+              </td>
+            </tr>
+
+            <tr>
+              <th>Tổ chức cơ thể</th>
+              <td>
+                Vi khuẩn và cổ khuẩn chủ yếu là sinh vật đơn bào.
+              </td>
+              <td>
+                Có cả sinh vật đơn bào (một số nấm men, sinh vật nguyên sinh)
+                và đa bào (động vật, thực vật, nhiều loài nấm).
+              </td>
+            </tr>
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+
+      <!-- ĐIỂM GIỐNG NHAU -->
+      <div class="shared-box">
+
+        <div class="shared-icon">✦</div>
+
+        <div>
+
+          <h3>Điểm giống nhau quan trọng</h3>
+
+          <p>
+            Cả hai loại tế bào đều có màng sinh chất, tế bào chất,
+            ADN và ribosome. Đây là các thành phần nền tảng giúp tế bào
+            duy trì hoạt động sống và truyền đạt thông tin di truyền.
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <div class="accuracy-note">
+
+        <strong>Ghi nhớ:</strong>
+        Bảng mô tả đặc điểm khái quát, không phải mọi tế bào đều có đủ
+        tất cả cấu trúc được nêu. Ví dụ, không phải tế bào nhân thực nào
+        cũng có lục lạp; tế bào động vật không có thành tế bào.
+        Kích thước chỉ là khoảng thường gặp, có ngoại lệ.
+
+      </div>
+
+    </section>
+
+
+    <!-- TÀI LIỆU THAM KHẢO -->
+    <section class="sources-section">
+
+      <div>
+
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          LEARN MORE
+        </div>
+
+        <h2>Tài liệu tham khảo</h2>
+
+        <p>
+          Nội dung được biên soạn theo các tài liệu sinh học giáo dục mở.
+        </p>
+
+      </div>
+
+      <div class="source-links">
+
+        <a
+          href="https://openstax.org/books/biology-2e/pages/4-2-prokaryotic-cells"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          OpenStax Biology 2e – Prokaryotic Cells ↗
+        </a>
+
+        <a
+          href="https://openstax.org/books/biology-2e/pages/4-3-eukaryotic-cells"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          OpenStax Biology 2e – Eukaryotic Cells ↗
+        </a>
+
+        <a
+          href="https://www.genome.gov/genetics-glossary/Deoxyribonucleic-Acid"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          NHGRI – DNA ↗
+        </a>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- CHÂN TRANG -->
+  <footer class="site-footer">
+
+    <a class="brand" href="#home">
+      <span class="brand-mark">B</span>
+      <span>BIOLOGY<span class="brand-light">WORLD</span></span>
+    </a>
+
+    <p>Học sinh học bằng cách khám phá.</p>
+
+    <span>© 2026 BIOLOGY WORLD · Dự án học tập cá nhân</span>
+
+  </footer>
+
+
+  <!-- Cảnh báo nhanh nếu mở trực tiếp bằng file:// thay vì Live Server -->
+  <script>
+    if (window.location.protocol === 'file:') {
+      document.querySelectorAll('.canvas-loading').forEach(function (el) {
+        el.innerHTML =
+          '<div style="text-align:center;max-width:340px;padding:16px;line-height:1.7;">' +
+          '⚠ Bạn đang mở trực tiếp file HTML (<b>file://</b>) nên trình duyệt chặn JS 3D.<br>' +
+          'Hãy mở thư mục bằng <b>VS Code</b> → chuột phải vào <b>index-v2.html</b> → <b>Open with Live Server</b>.' +
+          '</div>';
+      });
+    }
+  </script>
+
+  <!-- JAVASCRIPT 3D -->
+  <script type="module" src="script-v2.js"></script>
+
+</body>
+</html>
